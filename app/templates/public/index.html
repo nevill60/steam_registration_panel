@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация участника</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card public-card">
+    <p class="badge">Безопасная демо-форма</p>
+    <h1>Регистрация участника</h1>
+    <p class="muted">
+      Форма не запрашивает пароль, код 2FA, cookie, токены или любые данные входа Steam.
+      Можно указать только публичный ник и контакт для обратной связи.
+    </p>
+
+    <form method="post" action="/register" class="form">
+      <label>
+        Ник / отображаемое имя
+        <input name="display_name" minlength="2" maxlength="80" required placeholder="Например: PlayerOne">
+      </label>
+
+      <label>
+        Email для связи, необязательно
+        <input name="email" type="email" maxlength="120" placeholder="name@example.com">
+      </label>
+
+      <label>
+        Ссылка на публичный профиль Steam, необязательно
+        <input name="steam_profile_url" maxlength="250" placeholder="https://steamcommunity.com/id/example">
+      </label>
+
+      <label>
+        Комментарий, необязательно
+        <textarea name="comment" maxlength="500" rows="4" placeholder="Любая безопасная заметка"></textarea>
+      </label>
+
+      <button type="submit">Отправить заявку</button>
+    </form>
+  </main>
+</body>
+</html>

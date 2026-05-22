@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель регистраций</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta http-equiv="refresh" content="15">
+</head>
+<body>
+  <main class="dashboard">
+    <section class="topbar">
+      <div>
+        <p class="badge">Вошёл: {{ admin }}</p>
+        <h1>Заявки регистрации</h1>
+        <p class="muted">Новых заявок: <strong>{{ new_count }}</strong>. Страница автообновляется каждые 15 секунд.</p>
+      </div>
+      <div class="actions">
+        <form method="post" action="/mark-seen"><button type="submit" class="secondary">Пометить просмотренными</button></form>
+        <form method="post" action="/logout"><button type="submit" class="secondary">Выйти</button></form>
+      </div>
+    </section>
+
+    <section class="table-card">
+      {% if rows %}
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Статус</th>
+            <th>Имя</th>
+            <th>Email</th>
+            <th>Steam profile</th>
+            <th>Комментарий</th>
+            <th>Дата UTC</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr class="{% if row.is_seen == 0 %}new-row{% endif %}">
+            <td>{{ row.id }}</td>
+            <td>{% if row.is_seen == 0 %}<span class="status new">new</span>{% else %}<span class="status seen">seen</span>{% endif %}</td>
+            <td>{{ row.display_name }}</td>
+            <td>{{ row.email or "—" }}</td>
+            <td>
+              {% if row.steam_profile_url %}
+              <a href="{{ row.steam_profile_url }}" target="_blank" rel="noopener noreferrer">открыть</a>
+              {% else %}—{% endif %}
+            </td>
+            <td>{{ row.comment or "—" }}</td>
+            <td>{{ row.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="empty">Пока нет заявок.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

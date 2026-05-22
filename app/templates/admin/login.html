@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в админ-панель</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card login-card">
+    <p class="badge">Админ-панель</p>
+    <h1>Вход</h1>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post" action="/login" class="form">
+      <label>
+        Логин
+        <input name="username" required autocomplete="username">
+      </label>
+      <label>
+        Пароль
+        <input name="password" type="password" required autocomplete="current-password">
+      </label>
+      <button type="submit">Войти</button>
+    </form>
+  </main>
+</body>
+</html>
